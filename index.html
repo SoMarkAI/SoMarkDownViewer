@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SoMarkDown Viewer</title>
     <link rel="icon" href="data:,">
+    <script>
+        // Apply the saved theme before the first paint so the page does not flash
+        try {
+            document.documentElement.dataset.theme =
+                JSON.parse(localStorage.getItem("somarkdown-viewer:settings"))?.theme || "dark";
+        } catch (error) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
     <link rel="stylesheet" href="lib/deps/katex.min.css">
     <link rel="stylesheet" href="lib/deps/highlight.js.default.min.css">
     <link rel="stylesheet" href="lib/somarkdown/somarkdown.css">
@@ -18,10 +27,10 @@
                     <a href="https://somark.ai" target="_blank" class="logo-text">
                         <span style="color: #ef871b;">SoMarkDown</span> Viewer｜
                         <svg class="header__logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170.82 137.43" width="24" height="24">
-                            <rect class="header__logo-rect header__logo-rect--top" x="0" width="170.82" height="27.49" fill="#fff"/>
+                            <rect class="header__logo-rect header__logo-rect--top" x="0" width="170.82" height="27.49" fill="currentColor"/>
                             <rect class="header__logo-rect header__logo-rect--middle" y="54.97" width="170.82" height="27.49" fill="#f39800"/>
-                            <rect class="header__logo-rect header__logo-rect--bottom-left" x="0" y="109.95" width="71.67" height="27.49" fill="#fff"/>
-                            <rect class="header__logo-rect header__logo-rect--bottom-right" x="99.15" y="109.95" width="71.67" height="27.49" transform="translate(269.97 247.38) rotate(-180)" fill="#fff"/>
+                            <rect class="header__logo-rect header__logo-rect--bottom-left" x="0" y="109.95" width="71.67" height="27.49" fill="currentColor"/>
+                            <rect class="header__logo-rect header__logo-rect--bottom-right" x="99.15" y="109.95" width="71.67" height="27.49" transform="translate(269.97 247.38) rotate(-180)" fill="currentColor"/>
                         </svg>
                         SoMark
                     </a>
@@ -85,7 +94,7 @@
                         <span class="panel-title" data-i18n="panel.preview">Preview</span>
                     </div>
                     <div class="markdown-preview-content" id="preview-viewport">
-                        <div id="markdown-preview" class="somarkdown-container theme-dark"></div>
+                        <div id="markdown-preview" class="somarkdown-container"></div>
                     </div>
                 </section>
             </div>
@@ -99,6 +108,14 @@
                 </button>
             </div>
             <div class="setting-panel-content">
+                <label class="setting-item setting-item-select">
+                    <span data-i18n="settings.theme">Theme</span>
+                    <select id="theme-select">
+                        <option value="dark" data-i18n="settings.themeDark">Dark</option>
+                        <option value="light" data-i18n="settings.themeLight">Light</option>
+                        <option value="academic" data-i18n="settings.themeAcademic">Academic</option>
+                    </select>
+                </label>
                 <label class="setting-item">
                     <span data-i18n="settings.colorChemistry">Color Chemistry</span>
                     <input type="checkbox" id="color-chemistry-checkbox">
