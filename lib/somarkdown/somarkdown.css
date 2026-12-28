@@ -1,4 +1,3 @@
-@charset "UTF-8";
 .somarkdown-container {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   line-height: 1.6;
@@ -92,7 +91,7 @@
   text-decoration: underline;
 }
 
-/* Katex styles are imported via CDN or standard css in the example, 
+/* Katex styles are not included here and need to be loaded separately,
    but we should provide overrides or base structure if needed */
 .katex-block {
   overflow-x: auto;
@@ -383,60 +382,104 @@
   margin-top: 0.5em;
 }
 
-.somarkdown-container p.img-frame, .somarkdown-container figure.img-frame {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 80%;
-  max-width: 100%;
-  width: fit-content;
-  margin: 2.5em auto;
-  padding: 1.5em;
-  border: 1px solid var(--img-frame-border-color); /* Thinner border, neutral color */
-  border-radius: 6px; /* Rounded corners */
+.somarkdown-container .img-frame {
+  display: block;
   position: relative;
+  width: auto;
+  max-width: none;
+  margin: 1em 0;
+  padding: 16px 0;
   box-sizing: border-box;
-  color: var(--img-frame-color);
+  text-align: left;
+  border: 1px solid var(--img-frame-border-color);
+  border-radius: 6px;
 }
-.somarkdown-container p.img-frame::before, .somarkdown-container figure.img-frame::before {
-  content: "图片理解";
+.somarkdown-container .img-frame[data-label]::before {
+  content: attr(data-label);
   position: absolute;
-  top: -0.9em;
-  left: 2em;
+  top: 16px;
+  right: 16px;
+  padding: 4px 10px;
+  border-radius: 6px;
   background-color: var(--img-frame-label-bg);
   color: var(--img-frame-color);
-  padding: 0.2em 0.8em;
-  border-radius: 4px;
-  font-size: 0.9em;
-  font-weight: normal; /* Removed bold */
-  line-height: 1.4;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
   white-space: nowrap;
-  z-index: 1; /* Ensure it's above border */
+  pointer-events: none;
+  z-index: 1;
 }
-.somarkdown-container p.img-frame::after, .somarkdown-container figure.img-frame::after {
-  content: attr(data-alt);
+.somarkdown-container .img-frame > img {
   display: block;
-  width: 100%;
-  margin-bottom: 1em;
-  order: 1;
-  text-align: left;
-  font-size: 1em;
-  line-height: 1.6;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+}
+.somarkdown-container .img-frame > figcaption {
+  margin: 0.75em 16px 0;
+}
+.somarkdown-container .img-frame > :not(.img-result) + .img-result {
+  margin-top: 16px;
+  padding-top: 0.75em;
+  border-top: 1px solid var(--img-frame-border-color);
+}
+.somarkdown-container :is(td, th) .img-frame[data-label]::before {
+  display: block;
+  position: static;
+  width: fit-content;
+  margin: 0 16px 12px;
+}
+.somarkdown-container :is(td, th) .img-frame > img {
+  width: auto;
+  max-height: 200px;
+}
+.somarkdown-container .img-result {
+  margin: 0.75em 16px 0;
+}
+.somarkdown-container .img-result > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--caption-color);
+  font-size: 0.8em;
+  line-height: 1.8;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+.somarkdown-container .img-result > summary::-webkit-details-marker {
+  display: none;
+}
+.somarkdown-container .img-result > summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+.somarkdown-container .img-result > summary:hover {
+  color: var(--img-frame-color);
+}
+.somarkdown-container .img-result > summary:focus-visible {
+  outline: 2px solid var(--img-frame-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.somarkdown-container .img-result[open] > summary::after {
+  transform: translateY(-2px) rotate(45deg);
+}
+.somarkdown-container .img-result-content {
+  font-size: var(--caption-font-size);
+  line-height: 1.7;
   white-space: pre-wrap;
-}
-.somarkdown-container p.img-frame img, .somarkdown-container figure.img-frame img {
-  order: 2;
-  margin: 0;
-}
-.somarkdown-container p.img-frame figcaption, .somarkdown-container figure.img-frame figcaption {
-  order: 3;
-  width: 100%;
-  margin-top: 0.5em;
+  overflow-wrap: anywhere;
 }
 
 /* Variables should be defined in _variables.scss */
-/* Solid Very Light Orange */
-/* Solid Dark Orange-ish for Dark Mode */
 /* Default Theme */
 :root {
   --text-color: #24292e;
@@ -467,7 +510,7 @@
   --somarkdown-smiles-theme: light;
   --img-frame-color: #EF871B;
   --img-frame-border-color: #dfe2e5;
-  --img-frame-label-bg: #FFF5EB;
+  --img-frame-label-bg: #f6f8fa;
 }
 
 .somarkdown-container {
@@ -506,7 +549,7 @@
   --somarkdown-smiles-theme: light;
   --img-frame-color: #EF871B;
   --img-frame-border-color: #dfe2e5;
-  --img-frame-label-bg: #FFF5EB;
+  --img-frame-label-bg: #f6f8fa;
   color: var(--text-color);
   background-color: var(--bg-color);
 }
@@ -541,7 +584,7 @@
   --somarkdown-smiles-theme: dark;
   --img-frame-color: #EF871B;
   --img-frame-border-color: #30363d;
-  --img-frame-label-bg: #3E2C1E;
+  --img-frame-label-bg: #161b22;
   color: var(--text-color);
   background-color: var(--bg-color);
 }
@@ -576,7 +619,7 @@
   --somarkdown-smiles-theme: light;
   --img-frame-color: #EF871B;
   --img-frame-border-color: #dfe2e5;
-  --img-frame-label-bg: #FFF5EB;
+  --img-frame-label-bg: #f6f8fa;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
   color: var(--text-color);
   background-color: var(--bg-color);
