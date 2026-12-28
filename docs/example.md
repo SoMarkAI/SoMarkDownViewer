@@ -5,6 +5,12 @@
 
 ![The Stormtroopocat is sitting in the pic.](https://octodex.github.com/images/stormtroopocat.jpg)
 
+Text recognized in an image is written in quotes after the image URL: `![description](url "recognized text")`.
+
+: **Figure 2:** The Baracktocat.
+
+![A poster of an octocat in red, beige and blue, with a slogan at the bottom.](https://octodex.github.com/images/baracktocat.jpg "YES WE CODE")
+
 ## Tables
 
 : **Table 1:** This is a table example in HTML syntax, only HTML format support spanning cells.
