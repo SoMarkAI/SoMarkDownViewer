@@ -481,12 +481,6 @@ body {
     margin-bottom: 1rem;
 }
 
-/* Leave room for the label on the top border, and keep the corners when highlighted */
-#markdown-preview .img-frame[data-line] {
-    margin-top: 1.75rem;
-    border-radius: 10px;
-}
-
 .setting-backdrop {
     position: fixed;
     inset: 0;
