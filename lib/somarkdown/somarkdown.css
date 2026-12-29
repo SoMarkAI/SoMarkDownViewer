@@ -175,7 +175,7 @@
 .somarkdown-container {
   /* Language Tag Base Style */
 }
-.somarkdown-container pre code.language-makefile::before, .somarkdown-container pre code.language-diff::before, .somarkdown-container pre code.language-markdown::before, .somarkdown-container pre code.language-md::before, .somarkdown-container pre code.language-latex::before, .somarkdown-container pre code.language-tex::before, .somarkdown-container pre code.language-dockerfile::before, .somarkdown-container pre code.language-docker::before, .somarkdown-container pre code.language-shell::before, .somarkdown-container pre code.language-sh::before, .somarkdown-container pre code.language-bash::before, .somarkdown-container pre code.language-sql::before, .somarkdown-container pre code.language-xml::before, .somarkdown-container pre code.language-yml::before, .somarkdown-container pre code.language-yaml::before, .somarkdown-container pre code.language-json::before, .somarkdown-container pre code.language-less::before, .somarkdown-container pre code.language-sass::before, .somarkdown-container pre code.language-scss::before, .somarkdown-container pre code.language-css::before, .somarkdown-container pre code.language-html::before, .somarkdown-container pre code.language-rs::before, .somarkdown-container pre code.language-rust::before, .somarkdown-container pre code.language-golang::before, .somarkdown-container pre code.language-go::before, .somarkdown-container pre code.language-c\#::before, .somarkdown-container pre code.language-csharp::before, .somarkdown-container pre code.language-cs::before, .somarkdown-container pre code.language-c\+\+::before, .somarkdown-container pre code.language-cpp::before, .somarkdown-container pre code.language-c::before, .somarkdown-container pre code.language-java::before, .somarkdown-container pre code.language-ruby::before, .somarkdown-container pre code.language-rb::before, .somarkdown-container pre code.language-python::before, .somarkdown-container pre code.language-py::before, .somarkdown-container pre code.language-typescript::before, .somarkdown-container pre code.language-ts::before, .somarkdown-container pre code.language-javascript::before, .somarkdown-container pre code.language-js::before {
+.somarkdown-container pre code.language-mermaid::before, .somarkdown-container pre code.language-makefile::before, .somarkdown-container pre code.language-diff::before, .somarkdown-container pre code.language-markdown::before, .somarkdown-container pre code.language-md::before, .somarkdown-container pre code.language-latex::before, .somarkdown-container pre code.language-tex::before, .somarkdown-container pre code.language-dockerfile::before, .somarkdown-container pre code.language-docker::before, .somarkdown-container pre code.language-shell::before, .somarkdown-container pre code.language-sh::before, .somarkdown-container pre code.language-bash::before, .somarkdown-container pre code.language-sql::before, .somarkdown-container pre code.language-xml::before, .somarkdown-container pre code.language-yml::before, .somarkdown-container pre code.language-yaml::before, .somarkdown-container pre code.language-json::before, .somarkdown-container pre code.language-less::before, .somarkdown-container pre code.language-sass::before, .somarkdown-container pre code.language-scss::before, .somarkdown-container pre code.language-css::before, .somarkdown-container pre code.language-html::before, .somarkdown-container pre code.language-rs::before, .somarkdown-container pre code.language-rust::before, .somarkdown-container pre code.language-golang::before, .somarkdown-container pre code.language-go::before, .somarkdown-container pre code.language-c\#::before, .somarkdown-container pre code.language-csharp::before, .somarkdown-container pre code.language-cs::before, .somarkdown-container pre code.language-c\+\+::before, .somarkdown-container pre code.language-cpp::before, .somarkdown-container pre code.language-c::before, .somarkdown-container pre code.language-java::before, .somarkdown-container pre code.language-ruby::before, .somarkdown-container pre code.language-rb::before, .somarkdown-container pre code.language-python::before, .somarkdown-container pre code.language-py::before, .somarkdown-container pre code.language-typescript::before, .somarkdown-container pre code.language-ts::before, .somarkdown-container pre code.language-javascript::before, .somarkdown-container pre code.language-js::before {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -354,6 +354,10 @@
   content: "make";
   text-transform: uppercase;
 }
+.somarkdown-container pre code.language-mermaid::before {
+  content: "mermaid";
+  text-transform: uppercase;
+}
 
 .somarkdown-container caption {
   caption-side: top;
@@ -479,6 +483,40 @@
   overflow-wrap: anywhere;
 }
 
+.somarkdown-container .mermaid-diagram {
+  margin: 1em 0;
+}
+.somarkdown-container .mermaid-diagram > div {
+  max-width: 100%;
+  margin: 0 auto;
+}
+.somarkdown-container .mermaid-diagram svg {
+  display: block;
+  height: auto;
+}
+.somarkdown-container figure > .mermaid-diagram {
+  margin: 0;
+}
+.somarkdown-container figure pre {
+  min-width: 16em;
+  text-align: left;
+}
+.somarkdown-container .mermaid-dark {
+  display: none;
+}
+.somarkdown-container .mermaid-error-message {
+  margin-bottom: 0.5em;
+  color: var(--diagram-error-color);
+  font-size: var(--caption-font-size);
+}
+
+.theme-dark .mermaid-light {
+  display: none;
+}
+.theme-dark .mermaid-dark {
+  display: block;
+}
+
 /* Variables should be defined in _variables.scss */
 /* Default Theme */
 :root {
@@ -511,6 +549,7 @@
   --img-frame-color: #EF871B;
   --img-frame-border-color: #dfe2e5;
   --img-frame-label-bg: #f6f8fa;
+  --diagram-error-color: #cf222e;
 }
 
 .somarkdown-container {
@@ -550,6 +589,7 @@
   --img-frame-color: #EF871B;
   --img-frame-border-color: #dfe2e5;
   --img-frame-label-bg: #f6f8fa;
+  --diagram-error-color: #cf222e;
   color: var(--text-color);
   background-color: var(--bg-color);
 }
@@ -585,6 +625,7 @@
   --img-frame-color: #EF871B;
   --img-frame-border-color: #30363d;
   --img-frame-label-bg: #161b22;
+  --diagram-error-color: #f85149;
   color: var(--text-color);
   background-color: var(--bg-color);
 }
@@ -620,6 +661,7 @@
   --img-frame-color: #EF871B;
   --img-frame-border-color: #dfe2e5;
   --img-frame-label-bg: #f6f8fa;
+  --diagram-error-color: #cf222e;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
   color: var(--text-color);
   background-color: var(--bg-color);
