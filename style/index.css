@@ -612,6 +612,7 @@ body {
 
 #language-select,
 #theme-select,
+#diagram-style-select,
 #autosave-interval-input {
     border: 1px solid var(--input-border);
     border-radius: 0.5rem;
@@ -623,6 +624,7 @@ body {
 
 #language-select:hover,
 #theme-select:hover,
+#diagram-style-select:hover,
 #autosave-interval-input:hover {
     border-color: var(--input-hover-border);
     background-color: var(--input-bg-active);
@@ -630,6 +632,7 @@ body {
 
 #language-select:focus-visible,
 #theme-select:focus-visible,
+#diagram-style-select:focus-visible,
 #toc-level-slider:focus-visible,
 #autosave-interval-input:focus-visible,
 .setting-item input[type="checkbox"]:focus-visible {
