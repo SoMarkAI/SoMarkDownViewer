@@ -470,10 +470,19 @@ body {
     border-radius: 0.3rem;
 }
 
+/* A shadow does not take up space, so the text stays in place when a block becomes active */
 #markdown-preview .bi-direction-jump__target--active {
-    border-left: 3px solid var(--accent-color);
-    margin-left: -12px;
-    padding-left: 10px;
+    box-shadow: -9px 0 0 var(--jump-highlight-bg), -12px 0 0 var(--accent-color);
+}
+
+/* Leaves room for the marker of the list item */
+#markdown-preview li.bi-direction-jump__target--active {
+    box-shadow: -33px 0 0 var(--jump-highlight-bg), -36px 0 0 var(--accent-color);
+}
+
+/* Safari does not draw the shadow of a table row, so its first cell gets it */
+#markdown-preview tr.bi-direction-jump__target--active > :first-child {
+    box-shadow: inset 3px 0 0 var(--accent-color);
 }
 
 #markdown-preview [data-line] {
