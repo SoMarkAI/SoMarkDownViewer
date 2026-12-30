@@ -491,6 +491,15 @@ body {
     margin-bottom: 1rem;
 }
 
+/* The padding of a table cell is enough space around its content */
+#markdown-preview :is(td, th) > [data-line]:first-child {
+    margin-top: 0;
+}
+
+#markdown-preview :is(td, th) > [data-line]:last-child {
+    margin-bottom: 0;
+}
+
 .setting-backdrop {
     position: fixed;
     inset: 0;
