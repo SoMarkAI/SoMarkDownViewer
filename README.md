@@ -19,6 +19,10 @@ This Viewer project is not only a SoMarkDown preview tool, but also provides int
 
 We also provide the Gradio plugin [gradio-somarkdown](https://github.com/SoMarkAI/gradio_somarkdown), which can replace the Markdown component in Gradio.
 
+## News
+
+**🎉 2026-12-31: SoMarkDown 2.0.0 is supported.** The Viewer now shows handwriting, corrections, checkboxes, blanks to fill in, stamps, footnotes, equation numbers and image placeholders. The example that opens at the start has been rewritten to show all of them, beginning with a lab report filled in by hand. Handwriting fonts are included, and only the parts that a document needs are loaded. See the [release notes of SoMarkDown 2.0.0](https://github.com/SoMarkAI/SoMarkDown/releases/tag/v2.0.0).
+
 ## Installation
 
 This project is implemented entirely with native HTML, JavaScript, and CSS, and can be launched with a straightforward setup.
