@@ -485,7 +485,8 @@ body {
     box-shadow: inset 3px 0 0 var(--accent-color);
 }
 
-#markdown-preview [data-line] {
+/* Stamps and footnotes are compact and have margins of their own */
+#markdown-preview [data-line]:not(.stamp, .stamp *, .footnote, .footnote > *) {
     margin-top: 1rem;
     margin-bottom: 1rem;
 }
