@@ -99,6 +99,41 @@
   text-align: center;
 }
 
+span.katex-block {
+  display: block;
+  margin: 1em 0;
+}
+
+.somarkdown-container .numbered-equation {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  overflow: visible;
+}
+.somarkdown-container .numbered-equation > .equation-body {
+  grid-column: 2;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.somarkdown-container .numbered-equation > .equation-number {
+  grid-column: 3;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  padding-left: 1em;
+  white-space: nowrap;
+}
+.somarkdown-container .numbered-equation .equation-leader {
+  flex: 1;
+  width: 0;
+  min-width: 2em;
+  margin-right: 0.5em;
+  overflow: hidden;
+  color: transparent;
+  background: radial-gradient(circle, var(--text-color) 0.06em, transparent 0.09em) right 72%/0.4em 0.4em repeat-x;
+}
+
 .table-of-contents ul {
   list-style: none;
   padding-left: 1.5em;
@@ -172,10 +207,13 @@
   font-size: 100%;
   line-height: inherit;
 }
+.somarkdown-container code.chemmd {
+  white-space: pre-wrap;
+}
 .somarkdown-container {
   /* Language Tag Base Style */
 }
-.somarkdown-container pre code.language-mermaid::before, .somarkdown-container pre code.language-makefile::before, .somarkdown-container pre code.language-diff::before, .somarkdown-container pre code.language-markdown::before, .somarkdown-container pre code.language-md::before, .somarkdown-container pre code.language-latex::before, .somarkdown-container pre code.language-tex::before, .somarkdown-container pre code.language-dockerfile::before, .somarkdown-container pre code.language-docker::before, .somarkdown-container pre code.language-shell::before, .somarkdown-container pre code.language-sh::before, .somarkdown-container pre code.language-bash::before, .somarkdown-container pre code.language-sql::before, .somarkdown-container pre code.language-xml::before, .somarkdown-container pre code.language-yml::before, .somarkdown-container pre code.language-yaml::before, .somarkdown-container pre code.language-json::before, .somarkdown-container pre code.language-less::before, .somarkdown-container pre code.language-sass::before, .somarkdown-container pre code.language-scss::before, .somarkdown-container pre code.language-css::before, .somarkdown-container pre code.language-html::before, .somarkdown-container pre code.language-rs::before, .somarkdown-container pre code.language-rust::before, .somarkdown-container pre code.language-golang::before, .somarkdown-container pre code.language-go::before, .somarkdown-container pre code.language-c\#::before, .somarkdown-container pre code.language-csharp::before, .somarkdown-container pre code.language-cs::before, .somarkdown-container pre code.language-c\+\+::before, .somarkdown-container pre code.language-cpp::before, .somarkdown-container pre code.language-c::before, .somarkdown-container pre code.language-java::before, .somarkdown-container pre code.language-ruby::before, .somarkdown-container pre code.language-rb::before, .somarkdown-container pre code.language-python::before, .somarkdown-container pre code.language-py::before, .somarkdown-container pre code.language-typescript::before, .somarkdown-container pre code.language-ts::before, .somarkdown-container pre code.language-javascript::before, .somarkdown-container pre code.language-js::before {
+.somarkdown-container pre code.language-chemmd::before, .somarkdown-container pre code.language-mermaid::before, .somarkdown-container pre code.language-makefile::before, .somarkdown-container pre code.language-diff::before, .somarkdown-container pre code.language-markdown::before, .somarkdown-container pre code.language-md::before, .somarkdown-container pre code.language-latex::before, .somarkdown-container pre code.language-tex::before, .somarkdown-container pre code.language-dockerfile::before, .somarkdown-container pre code.language-docker::before, .somarkdown-container pre code.language-shell::before, .somarkdown-container pre code.language-sh::before, .somarkdown-container pre code.language-bash::before, .somarkdown-container pre code.language-sql::before, .somarkdown-container pre code.language-xml::before, .somarkdown-container pre code.language-yml::before, .somarkdown-container pre code.language-yaml::before, .somarkdown-container pre code.language-json::before, .somarkdown-container pre code.language-less::before, .somarkdown-container pre code.language-sass::before, .somarkdown-container pre code.language-scss::before, .somarkdown-container pre code.language-css::before, .somarkdown-container pre code.language-html::before, .somarkdown-container pre code.language-rs::before, .somarkdown-container pre code.language-rust::before, .somarkdown-container pre code.language-golang::before, .somarkdown-container pre code.language-go::before, .somarkdown-container pre code.language-c\#::before, .somarkdown-container pre code.language-csharp::before, .somarkdown-container pre code.language-cs::before, .somarkdown-container pre code.language-c\+\+::before, .somarkdown-container pre code.language-cpp::before, .somarkdown-container pre code.language-c::before, .somarkdown-container pre code.language-java::before, .somarkdown-container pre code.language-ruby::before, .somarkdown-container pre code.language-rb::before, .somarkdown-container pre code.language-python::before, .somarkdown-container pre code.language-py::before, .somarkdown-container pre code.language-typescript::before, .somarkdown-container pre code.language-ts::before, .somarkdown-container pre code.language-javascript::before, .somarkdown-container pre code.language-js::before {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -358,6 +396,10 @@
   content: "mermaid";
   text-transform: uppercase;
 }
+.somarkdown-container pre code.language-chemmd::before {
+  content: "chemmd";
+  text-transform: uppercase;
+}
 
 .somarkdown-container caption {
   caption-side: top;
@@ -517,6 +559,216 @@
   display: block;
 }
 
+@property --underlines-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.somarkdown-container u {
+  --underlines-height: calc((1lh - 1.3em) / 2 + 0.25em);
+  line-height: 1.3em;
+  text-decoration: underline solid var(--line-mark-color) max(2px, 0.1em);
+  text-decoration-skip-ink: none;
+  text-underline-offset: calc((1lh - 1.3em) / 2 + 0.25em);
+}
+.somarkdown-container u u {
+  line-height: calc(1lh + 0.5em);
+}
+.somarkdown-container s, .somarkdown-container del {
+  color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration: line-through solid var(--line-mark-color) max(2px, 0.12em);
+}
+.somarkdown-container mark {
+  padding: 0 0.1em;
+  border-radius: 0.2em;
+  color: inherit;
+  background: linear-gradient(transparent 40%, var(--highlight-color) 40% 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.somarkdown-container :is(u, s, del) .katex-html {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  line-height: 0.92;
+}
+.somarkdown-container u .katex-html::after,
+.somarkdown-container :is(s, del) .katex-html::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  font-size: 0.826446281em;
+  pointer-events: none;
+}
+.somarkdown-container u .katex-html::after {
+  top: calc(100% - 0.2em);
+  height: var(--underlines-height, 0.25em);
+  background: repeating-linear-gradient(to top, var(--line-mark-color) 0 max(2px, 0.1em), transparent max(2px, 0.1em) 0.25em);
+}
+.somarkdown-container :is(s, del) .katex-html::before {
+  top: calc(50% - 0.04em);
+  z-index: 1;
+  height: max(2px, 0.12em);
+  background: var(--line-mark-color);
+}
+
+.somarkdown-container .handwriting {
+  color: var(--handwriting-color);
+  font-family: var(--handwriting-font);
+  font-size: 1.1em;
+  line-height: 1lh;
+}
+.somarkdown-container .handwriting .handwriting {
+  font-size: 1em;
+}
+.somarkdown-container .handwriting .katex {
+  font-family: var(--handwriting-math-font), KaTeX_Main, "Times New Roman", serif;
+  font-size: 1.1em;
+  font-synthesis: weight;
+}
+.somarkdown-container .handwriting .katex .textrm, .somarkdown-container .handwriting .katex .mathrm, .somarkdown-container .handwriting .katex .mainrm, .somarkdown-container .handwriting .katex .mathit, .somarkdown-container .handwriting .katex .mathbf {
+  font-family: var(--handwriting-math-font), KaTeX_Main;
+}
+.somarkdown-container .handwriting .katex .mathnormal, .somarkdown-container .handwriting .katex .boldsymbol {
+  font-family: var(--handwriting-math-font), KaTeX_Math;
+}
+.somarkdown-container .handwriting .katex .accent-body, .somarkdown-container .handwriting .katex .llap {
+  font-family: KaTeX_Main;
+}
+.somarkdown-container .handwriting.katex-block, .somarkdown-container .handwriting.equation-body {
+  font-size: inherit;
+}
+.somarkdown-container .handwriting.katex-block .katex, .somarkdown-container .handwriting.equation-body .katex {
+  font-size: 1.21em;
+}
+.somarkdown-container .unclear {
+  padding: 0.05em 0.45em;
+  border: 1px dashed var(--line-mark-color);
+  border-radius: 0.35em;
+  background: repeating-linear-gradient(-45deg, var(--placeholder-stripe-color) 0 3px, transparent 3px 7px);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.somarkdown-container .unclear:empty::before {
+  content: "?";
+  color: var(--line-mark-color);
+  font-family: system-ui, sans-serif;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.somarkdown-container .stamp {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0.2em;
+  padding: 0.1em 0.5em;
+  box-sizing: border-box;
+  border: 3px double var(--stamp-color);
+  border-radius: 0.3em;
+  color: var(--stamp-color);
+  font-family: "Songti SC", SimSun, STSong, "Noto Serif CJK SC", serif;
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  vertical-align: middle;
+}
+.somarkdown-container .stamp > p {
+  margin: 0;
+}
+.somarkdown-container div.stamp {
+  display: block;
+  width: fit-content;
+  margin: 0.5em 0;
+}
+.somarkdown-container :is(td, th) > .stamp {
+  margin: 0.2em 0;
+}
+.somarkdown-container .footnote {
+  color: var(--caption-color);
+  font-size: 0.85em;
+}
+.somarkdown-container div.footnote {
+  margin: 0.4em 0;
+}
+.somarkdown-container div.footnote > :first-child {
+  margin-top: 0;
+}
+.somarkdown-container div.footnote > :last-child {
+  margin-bottom: 0;
+}
+.somarkdown-container div.footnote::before {
+  content: "";
+  display: block;
+  width: min(10em, 30%);
+  margin: 1.8em 0 0.6em;
+  border-top: 1px solid var(--caption-color);
+}
+.somarkdown-container div.footnote + div.footnote::before {
+  content: none;
+}
+
+.somarkdown-container .checkbox {
+  appearance: none;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.25em;
+  font-size: inherit;
+  box-sizing: border-box;
+  border: 1.5px solid var(--checkbox-border-color);
+  border-radius: 0.25em;
+  vertical-align: -0.12em;
+}
+.somarkdown-container .checkbox:checked {
+  border-color: var(--checkbox-color);
+  background: var(--checkbox-color) center/100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 8.4l2.8 2.8 5.6-6'/%3E%3C/svg%3E");
+}
+.somarkdown-container .checkbox-item {
+  list-style: none;
+}
+.somarkdown-container .checkbox-item > .checkbox:first-child,
+.somarkdown-container .checkbox-item > p:first-child > .checkbox:first-child {
+  margin-left: -1.4em;
+}
+
+.somarkdown-container img:not([src]) {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E");
+  display: block;
+  box-sizing: border-box;
+  width: min(320px, 100%);
+  max-width: 100%;
+  height: 140px;
+  margin: 1em auto;
+  border: 1.5px dashed var(--line-mark-color);
+  border-radius: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EF871B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.6'/%3E%3Cpath d='M4 17l5-4.5 3.5 3 3.5-3.5 4.5 4.5'/%3E%3C/svg%3E") center/40px no-repeat, repeating-linear-gradient(-45deg, var(--placeholder-stripe-color) 0 4px, transparent 4px 10px);
+}
+.somarkdown-container img:not([src]):hover {
+  transform: none;
+  box-shadow: none;
+  border-radius: 8px;
+}
+.somarkdown-container :is(td, th) > img:not([src]) {
+  width: 120px;
+  max-width: none;
+  height: 72px;
+  margin: 0.25em auto;
+  background-size: 28px, auto;
+}
+.somarkdown-container p img:not([src]) {
+  display: inline-block;
+  width: 1.7em;
+  height: 1.3em;
+  margin: 0 0.2em;
+  border-width: 1px;
+  background-size: 1em, auto;
+  vertical-align: -0.25em;
+}
+.somarkdown-container p img:not([src]), .somarkdown-container p img:not([src]):hover {
+  border-radius: 0.3em;
+}
+
 /* Variables should be defined in _variables.scss */
 /* Default Theme */
 :root {
@@ -550,6 +802,15 @@
   --img-frame-border-color: #dfe2e5;
   --img-frame-label-bg: #f6f8fa;
   --diagram-error-color: #cf222e;
+  --line-mark-color: #EF871B;
+  --highlight-color: rgba(255, 208, 0, 0.5);
+  --placeholder-stripe-color: rgba(239, 135, 27, 0.14);
+  --handwriting-font: Kalam, SoMarkDown Handwriting, HanziPen SC, Kaiti SC, KaiTi, STKaiti, cursive;
+  --handwriting-math-font: Kalam, SoMarkDown Handwriting;
+  --handwriting-color: #1f4fbf;
+  --stamp-color: #c8161d;
+  --checkbox-color: #EF871B;
+  --checkbox-border-color: #8c959f;
 }
 
 .somarkdown-container {
@@ -590,6 +851,15 @@
   --img-frame-border-color: #dfe2e5;
   --img-frame-label-bg: #f6f8fa;
   --diagram-error-color: #cf222e;
+  --line-mark-color: #EF871B;
+  --highlight-color: rgba(255, 208, 0, 0.5);
+  --placeholder-stripe-color: rgba(239, 135, 27, 0.14);
+  --handwriting-font: Kalam, SoMarkDown Handwriting, HanziPen SC, Kaiti SC, KaiTi, STKaiti, cursive;
+  --handwriting-math-font: Kalam, SoMarkDown Handwriting;
+  --handwriting-color: #1f4fbf;
+  --stamp-color: #c8161d;
+  --checkbox-color: #EF871B;
+  --checkbox-border-color: #8c959f;
   color: var(--text-color);
   background-color: var(--bg-color);
 }
@@ -626,6 +896,15 @@
   --img-frame-border-color: #30363d;
   --img-frame-label-bg: #161b22;
   --diagram-error-color: #f85149;
+  --line-mark-color: #EF871B;
+  --highlight-color: rgba(255, 190, 0, 0.42);
+  --placeholder-stripe-color: rgba(239, 135, 27, 0.14);
+  --handwriting-font: Kalam, SoMarkDown Handwriting, HanziPen SC, Kaiti SC, KaiTi, STKaiti, cursive;
+  --handwriting-math-font: Kalam, SoMarkDown Handwriting;
+  --handwriting-color: #8ab4ff;
+  --stamp-color: #ff6b63;
+  --checkbox-color: #EF871B;
+  --checkbox-border-color: #6e7681;
   color: var(--text-color);
   background-color: var(--bg-color);
 }
@@ -662,6 +941,15 @@
   --img-frame-border-color: #dfe2e5;
   --img-frame-label-bg: #f6f8fa;
   --diagram-error-color: #cf222e;
+  --line-mark-color: #EF871B;
+  --highlight-color: rgba(255, 208, 0, 0.5);
+  --placeholder-stripe-color: rgba(239, 135, 27, 0.14);
+  --handwriting-font: Kalam, SoMarkDown Handwriting, HanziPen SC, Kaiti SC, KaiTi, STKaiti, cursive;
+  --handwriting-math-font: Kalam, SoMarkDown Handwriting;
+  --handwriting-color: #1f4fbf;
+  --stamp-color: #c8161d;
+  --checkbox-color: #EF871B;
+  --checkbox-border-color: #8c959f;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
   color: var(--text-color);
   background-color: var(--bg-color);
