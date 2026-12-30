@@ -21,7 +21,7 @@ SoMarkDown 是 Markdown 的超集，基于[markdown-it](https://github.com/markd
 
 ## 最新动态
 
-**🎉 2026-12-31：支持 SoMarkDown 2.0.0。** Viewer 现在可以显示手写内容、修改痕迹、复选框、填空、印章、脚注、公式编号和图片占位。打开时显示的示例也重新编写了，从一份手写的实验报告开始，展示全部新语法。项目自带手写字体，只加载文档用到的部分。详见 [SoMarkDown 2.0.0 发布说明](https://github.com/SoMarkAI/SoMarkDown/releases/tag/v2.0.0)。
+**🎉 2026-12-31：支持 [SoMarkDown 2.0.0](https://github.com/SoMarkAI/SoMarkDown/releases/tag/v2.0.0)。** Viewer 现在可以显示手写内容、修改痕迹、复选框、印章、脚注等内容，打开后的新示例展示了全部新语法。
 
 ## 安装
 
