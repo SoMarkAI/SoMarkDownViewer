@@ -21,6 +21,23 @@
     --input-bg-active: #1f1f1f;
     --selection-bg-color: rgba(239, 135, 27, 0.3);
     --jump-highlight-bg: rgb(0, 0, 0);
+    --search-match-bg: rgba(239, 135, 27, 0.25);
+    --search-match-active-bg: rgba(239, 135, 27, 0.6);
+    --syntax-mark: #7d7d87;
+    --syntax-heading: #ef871b;
+    --syntax-marker: #ef871b;
+    --syntax-link: #f2a65a;
+    --syntax-url: #9aa4b2;
+    --syntax-code: #9ecb8b;
+    --syntax-math: #c9a7f5;
+    --syntax-command: #e58fc4;
+    --syntax-tag-name: #5fb8b0;
+    --syntax-annotation: #8ab4ff;
+    --syntax-attribute-name: #8fa9b8;
+    --syntax-string: #d0bd84;
+    --syntax-escape: #d0bd84;
+    --syntax-comment: #7d8590;
+    --syntax-highlight-bg: rgba(255, 190, 0, 0.3);
     --transition-normal: 220ms ease;
 }
 
@@ -46,6 +63,23 @@
     --input-bg: #ffffff;
     --input-bg-active: #f6f7f8;
     --jump-highlight-bg: #f3f4f6;
+    --search-match-bg: rgba(239, 135, 27, 0.22);
+    --search-match-active-bg: rgba(239, 135, 27, 0.55);
+    --syntax-mark: #7b828c;
+    --syntax-heading: #b85a00;
+    --syntax-marker: #b85a00;
+    --syntax-link: #b85a00;
+    --syntax-url: #5f6670;
+    --syntax-code: #2f7a3b;
+    --syntax-math: #7a3ec2;
+    --syntax-command: #b0307f;
+    --syntax-tag-name: #0f766e;
+    --syntax-annotation: #1f4fbf;
+    --syntax-attribute-name: #4f6b7a;
+    --syntax-string: #8a6100;
+    --syntax-escape: #8a6100;
+    --syntax-comment: #6a737d;
+    --syntax-highlight-bg: rgba(255, 208, 0, 0.4);
 }
 
 body {
@@ -364,77 +398,206 @@ body {
     overflow: auto;
 }
 
-.editor-container {
-    display: flex;
+#markdown-source {
     height: 100%;
     background-color: var(--bg-editor);
-    position: relative;
 }
 
-.line-numbers {
-    user-select: none;
-    color: var(--text-muted-dim);
-    text-align: right;
-    padding-right: 0.75rem;
-    padding-left: 0.75rem;
-    padding-top: 1rem;
+/* The id gives these rules priority over the styles that CodeMirror adds to the page */
+#markdown-source .cm-editor {
+    height: 100%;
+    color: var(--text-color);
+    outline: none;
+}
+
+#markdown-source .cm-scroller {
     font-family: monospace;
-    overflow: hidden;
-    flex-shrink: 0;
     font-size: 14px;
     line-height: 1.6;
 }
 
-.line-numbers-inner {
-    transition: transform 0ms linear;
-}
-
-.line-numbers-inner > div {
-    line-height: var(--source-line-height, 1.6em);
-    min-height: var(--source-line-height, 1.6em);
-}
-
-.editor-textarea {
-    flex: 1;
-    padding: 1rem;
-    color: var(--text-color);
-    caret-color: #ef871b;
-    font-family: monospace;
-    width: 100%;
-    height: 100%;
+#markdown-source .cm-gutters {
+    color: var(--text-muted-dim);
     background: transparent;
     border: none;
-    resize: none;
+}
+
+#markdown-source .cm-lineNumbers .cm-gutterElement {
+    padding: 0 0.75rem;
+}
+
+#markdown-source .cm-content {
+    padding: 1rem 0;
+}
+
+#markdown-source .cm-line {
+    padding: 0 1rem;
+}
+
+#markdown-source .cm-cursor,
+#markdown-source .cm-dropCursor {
+    border-left-color: #ef871b;
+}
+
+#markdown-source .cm-selectionBackground {
+    background: var(--selection-bg-color);
+}
+
+#markdown-source .cm-searchMatch {
+    background-color: var(--search-match-bg);
+}
+
+#markdown-source .cm-searchMatch-selected {
+    background-color: var(--search-match-active-bg);
+}
+
+#markdown-source .cm-panels {
+    color: var(--text-color);
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+}
+
+#markdown-source .cm-panel {
+    padding: 0.5rem 2.25rem 0.5rem 1rem;
+    font-size: 0.75rem;
+}
+
+#markdown-source .cm-panel label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0.15rem 0.5rem 0.15rem 0;
+    color: var(--text-muted);
+    font-size: inherit;
+    vertical-align: middle;
+}
+
+#markdown-source .cm-panel input[type="checkbox"] {
+    margin: 0;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+}
+
+#markdown-source .cm-textfield,
+#markdown-source .cm-button {
+    margin: 0.15rem 0.35rem 0.15rem 0;
+    padding: 0.25rem 0.5rem;
+    color: var(--text-color);
+    font-size: inherit;
+    vertical-align: middle;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 0.375rem;
+    transition: border-color var(--transition-normal), background-color var(--transition-normal);
+}
+
+#markdown-source .cm-button {
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+#markdown-source .cm-textfield:hover,
+#markdown-source .cm-button:hover {
+    border-color: var(--input-hover-border);
+    background-color: var(--input-bg-active);
+}
+
+#markdown-source .cm-panel :is(.cm-textfield, .cm-button, input, button):focus-visible {
     outline: none;
-    font-size: 14px;
-    line-height: 1.6;
-    box-sizing: border-box;
+    box-shadow: 0 0 0 2px rgba(239, 135, 27, 0.26);
 }
 
-.source-line-measure {
-    position: absolute;
-    left: 0;
-    top: 0;
-    visibility: hidden;
-    pointer-events: none;
-    z-index: -1;
-    box-sizing: content-box;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    white-space: pre-wrap;
-    overflow-wrap: break-word;
-    word-break: break-word;
+#markdown-source .cm-panel button[name="close"] {
+    top: 0.5rem;
+    right: 0.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1;
+    border-radius: 0.375rem;
+    cursor: pointer;
 }
 
-.editor-textarea::selection {
-    background: var(--selection-bg-color);
-    color: var(--text-color);
+#markdown-source .cm-panel button[name="close"]:hover {
+    color: var(--accent-color);
+    background-color: var(--bg-accent);
 }
 
-.editor-textarea::-moz-selection {
-    background: var(--selection-bg-color);
-    color: var(--text-color);
+/* Parts of the source, see lib/source-syntax.js. Every character has to keep its width and
+   height, because synchronized scrolling depends on where the lines wrap. */
+.syntax-mark {
+    color: var(--syntax-mark);
+}
+
+.syntax-heading {
+    color: var(--syntax-heading);
+    font-weight: 700;
+}
+
+.syntax-strong {
+    font-weight: 700;
+}
+
+.syntax-emphasis {
+    font-style: italic;
+}
+
+.syntax-strike {
+    text-decoration: line-through;
+}
+
+.syntax-highlight {
+    background-color: var(--syntax-highlight-bg);
+}
+
+.syntax-marker {
+    color: var(--syntax-marker);
+}
+
+.syntax-link {
+    color: var(--syntax-link);
+}
+
+.syntax-url {
+    color: var(--syntax-url);
+}
+
+.syntax-code {
+    color: var(--syntax-code);
+}
+
+.syntax-math {
+    color: var(--syntax-math);
+}
+
+.syntax-command {
+    color: var(--syntax-command);
+}
+
+.syntax-tag-name {
+    color: var(--syntax-tag-name);
+}
+
+.syntax-annotation {
+    color: var(--syntax-annotation);
+}
+
+.syntax-attribute-name {
+    color: var(--syntax-attribute-name);
+}
+
+.syntax-string {
+    color: var(--syntax-string);
+}
+
+.syntax-escape {
+    color: var(--syntax-escape);
+}
+
+.syntax-comment {
+    color: var(--syntax-comment);
+    font-style: italic;
 }
 
 .markdown-preview {
