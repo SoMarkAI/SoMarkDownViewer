@@ -1,6 +1,6 @@
 # SoMarkDown
 
-Real pages are messy. People <hw>write on them by hand</hw>, <s>cross things out</s>, <u>underline</u> what matters and <u><u>underline it twice</u></u>, tick [x] boxes, leave blanks _____, draw an <img> in the middle of a line, put a <stamp>SEAL</stamp> at the end and spill coffee on the very <unclear></unclear> you need. **SoMarkDown** writes ==all of it== as plain text: Markdown for people, an output format for models.
+Real pages are messy. People <hw>write on them by hand</hw>, <s>cross things out</s>, <u>underline</u> what matters and <u><u>underline it twice</u></u>, tick [x] boxes, leave blanks <blank></blank>, draw an <img> in the middle of a line, put a <stamp>SEAL</stamp> at the end and spill coffee on the very <unclear></unclear> you need. **SoMarkDown** writes ==all of it== as plain text: Markdown for people, an output format for models.
 
 : **Table 1:** One page from a lab: printed, filled in by hand, corrected and stamped.
 
@@ -10,9 +10,9 @@ Real pages are messy. People <hw>write on them by hand</hw>, <s>cross things out
   </tr>
   <tr>
     <td>Name</td>
-    <td><u><hw>Li Ming 李明</hw></u></td>
+    <td><blank><hw>Li Ming 李明</hw></blank></td>
     <td>Date</td>
-    <td><s><hw>Mon</hw></s> <hw>Tue, May 12</hw></td>
+    <td><blank><hw><s>5/11</s> 5/12</hw></blank></td>
   </tr>
   <tr>
     <td>Reaction</td>
@@ -76,14 +76,28 @@ What was written by hand stands in `<hw>`, what was crossed out in `<s>`, and wh
 </td>
 <td>
 
-1) The capital of France is <u><hw>Paris</hw></u>.
-2) $\sqrt{144} =$ <hw><s>$14$</s> $12$</hw>
-5) Water boils at _____ °C.
+1) The capital of France is <blank><hw>Paris</hw></blank>.
+2) $\sqrt{144} =$ <blank><hw><s>$14$</s> $12$</hw></blank>
+5) Water boils at <blank></blank> °C.
 6) Is $\pi$ a rational number? [ ] Yes [x] No
 
 </td>
 </tr>
 </table>
+
+## Blanks to fill in
+
+A place to fill in is a `<blank>`, and only the answer goes into it: when the tag is empty, nobody has answered yet. Brackets are printed on the page, so they stay in the text around the tag. Whatever cannot be typed, such as a box, is a `shape`: `line`, `none`, `box`, `circle` or `grid`.
+
+> 1. Which of them is a mammal? (<blank><hw>B</hw></blank>) &nbsp; A. Shark &nbsp; B. Dolphin &nbsp; C. Penguin
+> 2. The novel *Emma* was written by <blank><hw>Jane <s>Austin</s> Austen</hw></blank> in <blank><hw><unclear></unclear></hw></blank>, and *Dracula* by <blank></blank>.
+> 3. Write <, > or = in the circles: $\frac{1}{2}$ <blank shape="circle"><hw>></hw></blank> $\frac{1}{3}$ and 0.3 <blank shape="circle"></blank> 0.25
+> 4. Find the numbers: 3 + <blank shape="box"><hw>5</hw></blank> = 8 and 6 × <blank shape="box"></blank> = 42
+> 5. Write the words in Chinese: spring <blank shape="grid"><hw>春天</hw></blank> and snow <blank shape="grid"></blank>
+
+In a formula, a blank is a command, and its shape stands in square brackets: `\blank{}`, `\blank{6}` or `\blank[box]{}`.
+
+$$ \frac{3}{5} = \frac{\blank{6}}{10} = \frac{(\blank{})}{25} \qquad\qquad \ce{2H2 + \blank{\ce{O2}} -> 2\blank{}} \qquad\qquad 7 \times \blank[box]{} = 63 $$
 
 ## Images
 
@@ -140,7 +154,7 @@ Cells that span rows or columns need an HTML table, like the lab report above. F
 | `<hw>Li Ming</hw>` | <hw>Li Ming</hw> | `<s>nine</s>` | <s>nine</s> |
 | `<u><u>twice</u></u>` | <u><u>twice</u></u> | `==bright==` | ==bright== |
 | `<unclear></unclear>` | <unclear></unclear> | `[x]` and `[ ]` | [x] [ ] |
-| `<stamp>PAID</stamp>` | <stamp>PAID</stamp> | `_____` | _____ |
+| `<stamp>PAID</stamp>` | <stamp>PAID</stamp> | `(<blank></blank>)` | (<blank></blank>) |
 | `$\ce{SO4^2-}$` | $\ce{SO4^2-}$ | `$\frac{1}{2}$` | $\frac{1}{2}$ |
 | `$\smiles{c1ccccc1}$` | $\smiles{c1ccccc1}$ | `<img>` | <img> |
 
@@ -152,7 +166,7 @@ Install the package with `npm install somarkdown`, then turn a text into HTML:
 import SoMarkDown from 'somarkdown';
 
 const smd = new SoMarkDown();
-const html = smd.render('Name: <u><hw>Li Ming</hw></u> [x] Paid');
+const html = smd.render('Name: <blank><hw>Li Ming</hw></blank> [x] Paid');
 ```
 
 ## Diagrams
