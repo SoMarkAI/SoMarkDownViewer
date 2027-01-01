@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .somarkdown-container {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   line-height: 1.6;
@@ -564,15 +565,150 @@ span.katex-block {
   inherits: true;
   initial-value: 0px;
 }
-.somarkdown-container u {
+.somarkdown-container u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line-gap: 0em;
+  --line-1: var(--line);
+  line-height: calc(1.3em + 2 * var(--line-gap));
+}
+.somarkdown-container u:not([shape|=emphasis i], [shape=circle i], [shape=box i]):where(:has(u:is([shape=circle i], [shape=box i]))) {
+  --line-gap: 0.3em;
+}
+.somarkdown-container u:not([shape|=emphasis i], [shape=circle i], [shape=box i]):where(:has(u[shape|=emphasis i])) {
+  --line-gap: 0.55em;
+}
+.somarkdown-container u[shape|=emphasis i] {
+  --line-gap: 0.55em;
+  line-height: calc(0.8em + 2 * var(--line-gap));
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) {
+  line-height: 1.6em;
+}
+.somarkdown-container u u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line-gap: inherit;
+  line-height: calc(1lh + 0.5em);
+}
+.somarkdown-container u u[shape|=emphasis i] {
+  --line-gap: inherit;
+  line-height: inherit;
+}
+.somarkdown-container u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line-1: inherit;
+  --line-2: var(--line);
+}
+.somarkdown-container u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line-2: inherit;
+  --line-3: var(--line);
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line-gap: 0em;
+  --line-1: var(--line);
+  line-height: calc(1.3em + 2 * var(--line-gap));
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]):where(:has(u:is([shape=circle i], [shape=box i]))) {
+  --line-gap: 0.3em;
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]):where(:has(u[shape|=emphasis i])) {
+  --line-gap: 0.55em;
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u[shape|=emphasis i] {
+  --line-gap: 0.55em;
+  line-height: calc(0.8em + 2 * var(--line-gap));
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u:is([shape=circle i], [shape=box i]) {
+  line-height: 1.6em;
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line-gap: inherit;
+  line-height: calc(1lh + 0.5em);
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u u[shape|=emphasis i] {
+  --line-gap: inherit;
+  line-height: inherit;
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line-1: inherit;
+  --line-2: var(--line);
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line-2: inherit;
+  --line-3: var(--line);
+}
+.somarkdown-container u:not([shape|=emphasis i], [shape=circle i], [shape=box i]) {
+  --line: linear-gradient(to top, #000 max(2px, 0.1em), transparent 0);
   --underlines-height: calc((1lh - 1.3em) / 2 + 0.25em);
-  line-height: 1.3em;
   text-decoration: underline solid var(--line-mark-color) max(2px, 0.1em);
   text-decoration-skip-ink: none;
   text-underline-offset: calc((1lh - 1.3em) / 2 + 0.25em);
 }
-.somarkdown-container u u {
-  line-height: calc(1lh + 0.5em);
+.somarkdown-container u[shape=wavy i] {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2.5Q1.5 .5 3 2.5T6 2.5T9 2.5T12 2.5' fill='none' stroke='%23000'/%3E%3C/svg%3E");
+  text-decoration-style: wavy;
+  text-decoration-thickness: max(1px, 0.06em);
+}
+.somarkdown-container u[shape=dashed i] {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 4' preserveAspectRatio='none'%3E%3Cpath d='M0 3H4M6 3H10' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  text-decoration-style: dashed;
+}
+.somarkdown-container u[shape=dotted i] {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 4' preserveAspectRatio='none'%3E%3Cpath d='M1 3h0M5 3h0M9 3h0' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  text-decoration-style: dotted;
+}
+.somarkdown-container u[shape|=emphasis i] {
+  text-decoration: none;
+  text-emphasis: filled dot var(--line-mark-color);
+  text-emphasis-position: under right;
+}
+.somarkdown-container u[shape|=emphasis i] .katex {
+  text-emphasis: none;
+}
+.somarkdown-container:has(u[shape|=emphasis i]) .vlist > span {
+  contain: layout;
+}
+.somarkdown-container u[shape=emphasis-circle i] {
+  text-emphasis-style: open circle;
+}
+.somarkdown-container u[shape=emphasis-triangle i] {
+  text-emphasis-style: open triangle;
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]) {
+  margin: 0 0.1em;
+  padding: 0 0.2em;
+  border: max(1.5px, 0.08em) solid var(--line-mark-color);
+  border-radius: 0.15em;
+  text-decoration: none;
+}
+.somarkdown-container u[shape=circle i] {
+  border-radius: 1em;
+}
+.somarkdown-container :where(u:is([shape=circle i], [shape=box i])) > * {
+  --underlines-height: 0px;
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]):has(u:not([shape|=emphasis i], [shape=circle i], [shape=box i])) {
+  padding-bottom: 0.2em;
+}
+.somarkdown-container u[shape|=emphasis i] u:is([shape=circle i], [shape=box i]) {
+  padding-bottom: 0.45em;
+}
+.somarkdown-container u:is([shape=circle i], [shape=box i]):has(u, .vlist-t2, .smiles-node) {
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.somarkdown-container u u:is([shape=circle i], [shape=box i]):has(u, .vlist-t2, .smiles-node) {
+  margin-bottom: max(0px, var(--underlines-height) - 0.2em);
+}
+.somarkdown-container u u:is([shape=circle i], [shape=box i]):has(u, .vlist-t2, .smiles-node)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: var(--underlines-height, 0px);
+  background: var(--line-mark-color);
+  -webkit-mask: var(--line-1, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 var(--line-gap)/0.75em 0.25em round no-repeat, var(--line-2, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 calc(var(--line-gap) + 0.25em)/0.75em 0.25em round no-repeat, var(--line-3, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 calc(var(--line-gap) + 0.5em)/0.75em 0.25em round no-repeat, repeating-linear-gradient(transparent 0 calc(0.25em - max(2px, 0.1em)), #000 0 0.25em) 0 calc(var(--line-gap) + 0.75em)/100% max(0px, 100% - var(--line-gap) - 0.75em) no-repeat;
+  mask: var(--line-1, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 var(--line-gap)/0.75em 0.25em round no-repeat, var(--line-2, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 calc(var(--line-gap) + 0.25em)/0.75em 0.25em round no-repeat, var(--line-3, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 calc(var(--line-gap) + 0.5em)/0.75em 0.25em round no-repeat, repeating-linear-gradient(transparent 0 calc(0.25em - max(2px, 0.1em)), #000 0 0.25em) 0 calc(var(--line-gap) + 0.75em)/100% max(0px, 100% - var(--line-gap) - 0.75em) no-repeat;
+  pointer-events: none;
+  top: calc(100% - 0.2em);
 }
 .somarkdown-container s, .somarkdown-container del {
   color: color-mix(in srgb, currentColor 55%, transparent);
@@ -592,7 +728,19 @@ span.katex-block {
   max-width: 100%;
   line-height: 0.92;
 }
-.somarkdown-container u .katex-html::after,
+.somarkdown-container u .katex-html::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: var(--underlines-height, 0px);
+  background: var(--line-mark-color);
+  -webkit-mask: var(--line-1, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 var(--line-gap)/0.75em 0.25em round no-repeat, var(--line-2, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 calc(var(--line-gap) + 0.25em)/0.75em 0.25em round no-repeat, var(--line-3, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 calc(var(--line-gap) + 0.5em)/0.75em 0.25em round no-repeat, repeating-linear-gradient(transparent 0 calc(0.25em - max(2px, 0.1em)), #000 0 0.25em) 0 calc(var(--line-gap) + 0.75em)/100% max(0px, 100% - var(--line-gap) - 0.75em) no-repeat;
+  mask: var(--line-1, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 var(--line-gap)/0.75em 0.25em round no-repeat, var(--line-2, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 calc(var(--line-gap) + 0.25em)/0.75em 0.25em round no-repeat, var(--line-3, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))) 0 calc(var(--line-gap) + 0.5em)/0.75em 0.25em round no-repeat, repeating-linear-gradient(transparent 0 calc(0.25em - max(2px, 0.1em)), #000 0 0.25em) 0 calc(var(--line-gap) + 0.75em)/100% max(0px, 100% - var(--line-gap) - 0.75em) no-repeat;
+  pointer-events: none;
+  top: calc(100% - 0.2em);
+  font-size: 0.826446281em;
+}
 .somarkdown-container :is(s, del) .katex-html::before {
   content: "";
   position: absolute;
@@ -600,13 +748,6 @@ span.katex-block {
   left: 0;
   font-size: 0.826446281em;
   pointer-events: none;
-}
-.somarkdown-container u .katex-html::after {
-  top: calc(100% - 0.2em);
-  height: var(--underlines-height, 0.25em);
-  background: repeating-linear-gradient(to top, var(--line-mark-color) 0 max(2px, 0.1em), transparent max(2px, 0.1em) 0.25em);
-}
-.somarkdown-container :is(s, del) .katex-html::before {
   top: calc(50% - 0.04em);
   z-index: 1;
   height: max(2px, 0.12em);
@@ -706,6 +847,98 @@ span.katex-block {
 }
 .somarkdown-container div.footnote + div.footnote::before {
   content: none;
+}
+
+.somarkdown-container .blank {
+  margin: 0 0.15em;
+  padding: 0.05em 0.5em;
+  background: var(--blank-bg-color);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.somarkdown-container .blank:empty::before {
+  content: "";
+  display: inline-block;
+  width: 3.5em;
+}
+.somarkdown-container .blank-line {
+  border-bottom: 1.5px solid var(--blank-line-color);
+}
+.somarkdown-container .blank-line:has(.vlist-t2, .smiles-node) {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.somarkdown-container .blank-none {
+  border-radius: 0.2em;
+}
+.somarkdown-container .blank-none:empty::before {
+  width: 1.5em;
+}
+.somarkdown-container .blank-box, .somarkdown-container .blank-circle {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 1.5em;
+  max-width: 100%;
+  margin: 0.1em 0.15em;
+  padding: 0 0.25em;
+  border: 1.5px solid var(--blank-line-color);
+  border-radius: 0.15em;
+  line-height: calc(1.5em - 3px);
+  text-align: center;
+}
+.somarkdown-container .blank-box:empty::before, .somarkdown-container .blank-circle:empty::before {
+  content: "​";
+  width: auto;
+}
+.somarkdown-container .blank-circle {
+  padding: 0 0.15em;
+  border-radius: 0.75em;
+}
+.somarkdown-container .blank-grid {
+  padding: 0;
+  background: none;
+}
+.somarkdown-container .blank-grid:empty::before {
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 0.15em 0;
+  width: 1.7em;
+  height: 1.7em;
+  border: 1px solid var(--blank-line-color);
+  background: repeating-linear-gradient(to right, var(--blank-guide-color) 0 3px, transparent 3px 6px) center/100% 1px no-repeat, repeating-linear-gradient(to bottom, var(--blank-guide-color) 0 3px, transparent 3px 6px) center/1px 100% no-repeat, var(--blank-bg-color);
+  line-height: calc(1.7em - 2px);
+  text-align: center;
+  text-indent: 0;
+  vertical-align: middle;
+}
+.somarkdown-container .blank-cell {
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 0.15em 0;
+  width: 1.7em;
+  height: 1.7em;
+  border: 1px solid var(--blank-line-color);
+  background: repeating-linear-gradient(to right, var(--blank-guide-color) 0 3px, transparent 3px 6px) center/100% 1px no-repeat, repeating-linear-gradient(to bottom, var(--blank-guide-color) 0 3px, transparent 3px 6px) center/1px 100% no-repeat, var(--blank-bg-color);
+  line-height: calc(1.7em - 2px);
+  text-align: center;
+  text-indent: 0;
+  vertical-align: middle;
+}
+.somarkdown-container .blank-cell + .blank-cell {
+  margin-left: -1px;
+}
+.somarkdown-container .formula-blank .underline-line, .somarkdown-container .formula-blank .fbox {
+  border-color: var(--blank-line-color);
+}
+.somarkdown-container .formula-blank .fbox {
+  background: var(--blank-bg-color);
+}
+.somarkdown-container .formula-blank-line, .somarkdown-container .formula-blank-none {
+  background: var(--blank-bg-color);
+}
+.somarkdown-container .formula-blank-circle .fbox {
+  border-radius: 0.7em;
 }
 
 .somarkdown-container .checkbox {
@@ -811,6 +1044,9 @@ span.katex-block {
   --stamp-color: #c8161d;
   --checkbox-color: #EF871B;
   --checkbox-border-color: #8c959f;
+  --blank-line-color: #57606a;
+  --blank-guide-color: rgba(87, 96, 106, 0.35);
+  --blank-bg-color: rgba(239, 135, 27, 0.09);
 }
 
 .somarkdown-container {
@@ -860,6 +1096,9 @@ span.katex-block {
   --stamp-color: #c8161d;
   --checkbox-color: #EF871B;
   --checkbox-border-color: #8c959f;
+  --blank-line-color: #57606a;
+  --blank-guide-color: rgba(87, 96, 106, 0.35);
+  --blank-bg-color: rgba(239, 135, 27, 0.09);
   color: var(--text-color);
   background-color: var(--bg-color);
 }
@@ -905,6 +1144,9 @@ span.katex-block {
   --stamp-color: #ff6b63;
   --checkbox-color: #EF871B;
   --checkbox-border-color: #6e7681;
+  --blank-line-color: #9ea7b3;
+  --blank-guide-color: rgba(158, 167, 179, 0.35);
+  --blank-bg-color: rgba(239, 135, 27, 0.14);
   color: var(--text-color);
   background-color: var(--bg-color);
 }
@@ -950,6 +1192,9 @@ span.katex-block {
   --stamp-color: #c8161d;
   --checkbox-color: #EF871B;
   --checkbox-border-color: #8c959f;
+  --blank-line-color: #57606a;
+  --blank-guide-color: rgba(87, 96, 106, 0.35);
+  --blank-bg-color: rgba(239, 135, 27, 0.09);
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
   color: var(--text-color);
   background-color: var(--bg-color);
