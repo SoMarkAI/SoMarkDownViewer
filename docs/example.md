@@ -48,6 +48,13 @@ Real pages are messy. People <hw>write on them by hand</hw>, <s>cross things out
 
 > <u>The quick brown <u>fox</u></u> <u><u>jumps</u></u> <u><u><u>over the lazy dog</u></u></u>.
 
+The line does not have to be straight, or even a line. As a `shape`, it can be `wavy`, `dashed` or `dotted`, become a mark below every character with `emphasis`, `emphasis-circle` or `emphasis-triangle`, or go around the whole text as a `circle` or a `box`:
+
+> 1. Find the mistakes: She <u shape="wavy">don't</u> like <u shape="dashed">to swimming</u> <u shape="dotted">in the winter</u>.
+> 2. Box the subject and circle the verb: <u shape="box">The old man</u> <u shape="circle">feeds</u> the birds every morning.
+> 3. How do you read the marked characters? <u shape="emphasis">长</u>大, 银<u shape="emphasis-circle">行</u>, 音<u shape="emphasis-triangle">乐</u>
+> 4. Which of these is <u>always <u shape="emphasis">wrong</u></u>? &nbsp; A. <u shape="wavy">$x + 1 = x$</u> &nbsp; B. <u shape="wavy">$x^2 = x$</u>
+
 ## Handwriting and corrections
 
 What was written by hand stands in `<hw>`, what was crossed out in `<s>`, and what nobody can read becomes `<unclear>`. This is a school essay after the teacher was done with it:
@@ -155,6 +162,7 @@ Cells that span rows or columns need an HTML table, like the lab report above. F
 | `<u><u>twice</u></u>` | <u><u>twice</u></u> | `==bright==` | ==bright== |
 | `<unclear></unclear>` | <unclear></unclear> | `[x]` and `[ ]` | [x] [ ] |
 | `<stamp>PAID</stamp>` | <stamp>PAID</stamp> | `(<blank></blank>)` | (<blank></blank>) |
+| `<u shape="wavy">hm</u>` | <u shape="wavy">hm</u> | `<u shape="box">key</u>` | <u shape="box">key</u> |
 | `$\ce{SO4^2-}$` | $\ce{SO4^2-}$ | `$\frac{1}{2}$` | $\frac{1}{2}$ |
 | `$\smiles{c1ccccc1}$` | $\smiles{c1ccccc1}$ | `<img>` | <img> |
 
